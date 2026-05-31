@@ -3,13 +3,24 @@
   "version": "1.0.0",
   "description": "playwright e2e tests for the web application",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "dashboard:server": "node dashboard-server.js",
+    "dashboard:ui": "cd dashboard-ui && npm start",
+    "dashboard": "concurrently \"npm run dashboard:server\" \"npm run dashboard:ui\"",
+    "demo": "npx playwright test tests/demo/first-test.spec.ts --headed",
+    "functional": "npx playwright test tests/functional/login.spec.ts --headed"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.60.0",
-    "@types/node": "^25.9.1"
+    "@types/node": "^25.9.1",
+    "concurrently": "^9.2.1"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1"
   }
 }
