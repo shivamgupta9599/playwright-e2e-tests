@@ -1,46 +1,41 @@
-import { test, expect } from "@playwright/test"; // playwright test runner and assertion library
-
-/**
- * Scanario
- * 1. Login with valid credentials
- * GET A LIST OF PRODUCTS WITH ITS PRICE 
- * ASSERT THAT ALL PRODUCT HAVE NON-ZERO DOLLAR VALUE   
- * 
- */
+import { test, expect } from "@playwright/test";
 
 test.describe("Inventory Tests", () => {
-  test.beforeEach("login with valid credentials", async ({ page }) => {
-    // Go to the home page before each test
-    await page.goto("https://www.saucedemo.com/");
-    //assert if the title is correct
-    await expect(page).toHaveTitle("Swag Labs");    
- await page.goto('https://www.saucedemo.com/');
-await page.locator('[data-test="username"]').fill('standard_user');
-await page.locator('[data-test="password"]').fill('secret_sauce');
-await page.locator('[data-test="login-button"]').click();
 
+  test.beforeEach(async ({ page }) => {
+    await page.goto("https://www.saucedemo.com/");
+    await expect(page).toHaveTitle("Swag Labs");
+
+    await page.locator('[data-test="username"]').fill('standard_user');
+    await page.locator('[data-test="password"]').fill('secret_sauce');
+    await page.locator('[data-test="login-button"]').click();
+  });
+
+  test("Print all prices and validate non-zero", async ({ page }) => {
+
+    await page.waitForSelector('.inventory_item');
+
+    const prices = await page.locator('.inventory_item_price').allTextContents();
+
+    console.log("All Prices:", prices);
+
+    const numericPrices = prices.map(p => parseFloat(p.replace('$', '')));
+
+    for (const price of numericPrices) {
+      expect(price).toBeGreaterThan(0);
+    }
+  });
+
+  test("Validate inventory item count", async ({ page }) => {
+
+    await page.waitForSelector('.inventory_item');
+
+    const items = await page.locator('.inventory_item').count();
+
+    console.log("Total Inventory Items:", items);
+
+    expect(items).toBe(6);
 
   });
 
-    test("Should display products with non-zero price", async ({ page }) => {   
-    // Get a list of all products and their prices
-    const products = await page.getByTestId("product-item").all();  
-    for (const product of products) {
-      const priceText = await product.getByTestId("product-price").textContent();
-      const price = parseFloat(priceText?.replace("$", "") || "0"); 
-        // Assert that the price is greater than zero
-
-        expect(price).toBeGreaterThan(0);   
-
-        console.log(`Product: ${await product.getByTestId("product-name").textContent()}, Price: ${price}`);
-    
-
-    }
-});   
-    });
-
-
-
-
-
-
+});  // End of Inventory Tests
