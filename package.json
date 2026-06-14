@@ -10,8 +10,8 @@
     "demo": "npx playwright test tests/demo/first-test.spec.ts --headed",
     "ele-handling": "npx playwright test tests/demo/ele.handling.make.appointment.spec.ts --headed",
     "login": "npx playwright test tests/functional/login.spec.ts --headed",
-    "make-appointment": "npx playwright test tests/functional/make.appointment.spec.ts --headed"
-
+    "make-appointment": "npx playwright test tests/functional/make.appointment.spec.ts --headed",
+    "all": "npx playwright test --headed"
   },
   "keywords": [],
   "author": "",
@@ -20,7 +20,7 @@
   "devDependencies": {
     "@playwright/test": "^1.60.0",
     "@types/node": "^25.9.1",
-    "concurrently": "^9.2.1"
+    "concurrently": "^10.0.3"
   },
   "dependencies": {
     "cors": "^2.8.6",
