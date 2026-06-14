@@ -8,7 +8,10 @@
     "dashboard:ui": "cd dashboard-ui && npm start",
     "dashboard": "concurrently \"npm run dashboard:server\" \"npm run dashboard:ui\"",
     "demo": "npx playwright test tests/demo/first-test.spec.ts --headed",
-    "functional": "npx playwright test tests/functional/login.spec.ts --headed"
+    "ele-handling": "npx playwright test tests/demo/ele.handling.make.appointment.spec.ts --headed",
+    "login": "npx playwright test tests/functional/login.spec.ts --headed",
+    "make-appointment": "npx playwright test tests/functional/make.appointment.spec.ts --headed"
+
   },
   "keywords": [],
   "author": "",
